@@ -615,21 +615,34 @@ pre,
   text-decoration: none;
   white-space: nowrap;
 }
-/* The mark ships cream-on-black, which is invisible on a light page. A filter is cheaper
-   than a second asset and keeps it a single file shared with the site it points at. */
-.colophon__brand img {
-  height: 1.15em;
-  width: auto;
-  align-self: center;
+/* The robot P, one still per scheme as principlestash.com ships them: the light one has a
+   dark antenna (a pale one vanishes on paper), the dark one a bolder rim. Each is cut at
+   exactly the size it is shown (11x17 beside 12.5px type), one file per pixel density, so
+   it is never scaled. The letter stands on the baseline at 1.15em; the antenna takes the
+   image taller, and the negative margin lets it rise without pushing the line taller.
+   Only one is ever displayed, so only one "P" reaches the accessibility tree. */
+.colophon__mark {
+  width: 11px;
+  height: 17px;
+  margin-top: calc(1.15em - 17px);
+  align-self: baseline;
 }
-:root[data-scheme='light'] .colophon__brand img,
-:root:not([data-scheme='dark']) .colophon__brand img {
-  filter: invert(1);
+.colophon__mark--dark {
+  display: none;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-scheme='light']) .colophon__brand img {
-    filter: none;
+  :root:not([data-scheme='light']) .colophon__mark--light {
+    display: none;
   }
+  :root:not([data-scheme='light']) .colophon__mark--dark {
+    display: block;
+  }
+}
+:root[data-scheme='dark'] .colophon__mark--light {
+  display: none;
+}
+:root[data-scheme='dark'] .colophon__mark--dark {
+  display: block;
 }
 
 @media (prefers-reduced-motion: reduce) {
